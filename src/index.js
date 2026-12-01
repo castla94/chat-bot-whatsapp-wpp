@@ -59,7 +59,7 @@ async function main() {
     envFile: envPath,
     headless: config.headless, apiHost: config.apiHost, apiPort: config.apiPort,
     silenceTextAudioSeconds: process.env.SILENCE_TEXT_AUDIO_SECONDS || '5',
-    silenceImageSeconds: 45, model: 'gpt-5-mini',
+    silenceImageSeconds: 45, model: 'gpt-6-luna',
     openaiConfigured: Boolean(process.env.OPENAI_API_KEY),
     backendIdentityConfigured: Boolean(process.env.EMAIL_TOKEN),
     backendUrl: process.env.WHATSAPP_API_BASE_URL || 'https://c0jkurvt19.execute-api.us-east-1.amazonaws.com/DEV',

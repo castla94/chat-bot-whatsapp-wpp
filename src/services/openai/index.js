@@ -103,14 +103,14 @@ const resolveOpenAIQuestion = (requiresStrongModel, question) => {
 const resolveModelSelection = async (question) => {
     if (!ENABLE_MODEL_CLASSIFICATION) {
         return {
-            modelSelected: "gpt-5-mini",
+            modelSelected: "gpt-6-luna",
             classification: null,
             classificationEnabled: false
         };
     }
 
     const classification = await classifyIntent(question);
-    const modelSelected = "gpt-5-mini";//classification?.requires_strong_model ? "gpt-4o" : DEFAULT_OPENAI_MODEL;
+    const modelSelected = "gpt-6-luna";//classification?.requires_strong_model ? "gpt-4o" : DEFAULT_OPENAI_MODEL;
 
     return {
         modelSelected,
@@ -474,13 +474,13 @@ export const run = async (name, history, question, phone,imageBase64 = "") => {
         });
         const response = await openai.chat.completions.create({
             model: modelSelected,
-            ...(modelSelected === "gpt-5-mini" ? { reasoning_effort: "low" } : {}),
+            ...(modelSelected === "gpt-6-luna" ? { reasoning_effort: "low" } : {}),
             messages: [
                 { role: "developer", content: prompt },
                 ...history,
                 { role: "user", content: finalQuestion }
             ],
-            ...(modelSelected === "gpt-5-mini" ? {} : {
+            ...(modelSelected === "gpt-6-luna" ? {} : {
                 temperature: 0, top_p: 1, frequency_penalty: 0, presence_penalty: 0,
             }),
         });
